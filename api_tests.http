@@ -1,0 +1,244 @@
+### Fleet & Delivery Management Platform - API Test File
+### Use with VS Code REST Client extension
+
+@base = http://localhost:8000/api/v1
+@token = REPLACE_WITH_TOKEN_FROM_LOGIN
+
+###
+# ─── HEALTH ───────────────────────────────────────────────────────────────────
+
+GET http://localhost:8000/health
+
+###
+# ─── AUTH ─────────────────────────────────────────────────────────────────────
+
+### Register Admin
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@fleet.com",
+  "full_name": "Fleet Admin",
+  "password": "admin123",
+  "role": "admin"
+}
+
+###
+
+### Register Dispatcher
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "dispatcher@fleet.com",
+  "full_name": "Fleet Dispatcher",
+  "password": "dispatch123",
+  "role": "dispatcher"
+}
+
+###
+
+### Login (copy access_token to @token above)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fleet.com",
+  "password": "admin123"
+}
+
+###
+
+### Get Current User
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+# ─── VEHICLES ─────────────────────────────────────────────────────────────────
+
+### Create Vehicle
+POST {{base}}/vehicles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "vehicle_number": "MH01AB1234",
+  "vehicle_type": "van",
+  "capacity": 500,
+  "fuel_type": "diesel"
+}
+
+###
+
+### List Vehicles
+GET {{base}}/vehicles
+Authorization: Bearer {{token}}
+
+###
+
+### Update Vehicle
+PUT {{base}}/vehicles/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "maintenance"
+}
+
+###
+# ─── DRIVERS ──────────────────────────────────────────────────────────────────
+
+### Create Driver
+POST {{base}}/drivers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "driver_name": "Raj Kumar",
+  "license_number": "MH0120230001",
+  "phone_number": "+91-9876543210",
+  "email": "raj@fleet.com",
+  "password": "driver123",
+  "vehicle_id": 1
+}
+
+###
+
+### List Drivers
+GET {{base}}/drivers
+Authorization: Bearer {{token}}
+
+###
+
+### Suspend Driver
+POST {{base}}/drivers/1/suspend
+Authorization: Bearer {{token}}
+
+###
+# ─── DELIVERIES ───────────────────────────────────────────────────────────────
+
+### Create Delivery
+POST {{base}}/deliveries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customer_name": "Alice Johnson",
+  "customer_email": "alice@example.com",
+  "customer_phone": "+91-9123456789",
+  "pickup_address": "123 Warehouse Road, Mumbai",
+  "pickup_lat": 19.0760,
+  "pickup_lng": 72.8777,
+  "delivery_address": "456 Customer Lane, Pune",
+  "delivery_lat": 18.5204,
+  "delivery_lng": 73.8567,
+  "package_weight": 5.5,
+  "package_description": "Electronics - Handle with care",
+  "priority": "high",
+  "scheduled_time": "2024-12-31T10:00:00Z"
+}
+
+###
+
+### List All Deliveries
+GET {{base}}/deliveries
+Authorization: Bearer {{token}}
+
+###
+
+### List by Status
+GET {{base}}/deliveries?status=pending
+Authorization: Bearer {{token}}
+
+###
+
+### List by Priority
+GET {{base}}/deliveries?priority=high
+Authorization: Bearer {{token}}
+
+###
+
+### Get Single Delivery
+GET {{base}}/deliveries/1
+Authorization: Bearer {{token}}
+
+###
+
+### Assign Driver & Vehicle to Delivery
+POST {{base}}/deliveries/1/assign
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "driver_id": 1,
+  "vehicle_id": 1
+}
+
+###
+
+### Update Delivery Status (Driver starts trip)
+PUT {{base}}/deliveries/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "in_transit"
+}
+
+###
+
+### Mark Delivered
+PUT {{base}}/deliveries/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "delivered"
+}
+
+###
+
+### Cancel Delivery
+POST {{base}}/deliveries/1/cancel
+Authorization: Bearer {{token}}
+
+###
+# ─── TRACKING ─────────────────────────────────────────────────────────────────
+
+### Post Driver Location (use driver token)
+POST {{base}}/tracking/location
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "delivery_id": 1,
+  "latitude": 19.0800,
+  "longitude": 72.8800,
+  "speed": 45.5,
+  "heading": 180.0
+}
+
+###
+
+### Get Tracking Info for Delivery
+GET {{base}}/tracking/1
+Authorization: Bearer {{token}}
+
+###
+# ─── ANALYTICS ────────────────────────────────────────────────────────────────
+
+### Dashboard
+GET {{base}}/analytics/dashboard
+Authorization: Bearer {{token}}
+
+###
+
+### Driver Performance
+GET {{base}}/analytics/drivers
+Authorization: Bearer {{token}}
+
+###
+
+### Delivery Breakdown
+GET {{base}}/analytics/deliveries
+Authorization: Bearer {{token}}

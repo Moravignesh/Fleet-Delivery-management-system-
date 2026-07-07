@@ -1,0 +1,156 @@
+# ─── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual environments ─────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# ─── Environment / secrets ────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+secrets/
+
+# ─── FastAPI / Uvicorn ────────────────────────────────────
+*.pid
+
+# ─── Database ─────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.sql.bak
+pg_data/
+postgres_data/
+
+# ─── Alembic ──────────────────────────────────────────────
+# Keep env.py, script.py.mako, alembic.ini, and versions/*.py
+# but ignore the compiled cache
+alembic/versions/__pycache__/
+
+# ─── Redis ────────────────────────────────────────────────
+dump.rdb
+redis_data/
+
+# ─── Celery ───────────────────────────────────────────────
+celerybeat-schedule
+celerybeat-schedule.db
+celerybeat.pid
+*.celery.log
+
+# ─── Testing ──────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+pytest-report.xml
+test-results/
+
+# ─── Type checking / linting ──────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+
+# ─── Docker ───────────────────────────────────────────────
+# Ignore local Docker volumes mounted into containers
+postgres_data/
+redis_data/
+
+# ─── IDEs ─────────────────────────────────────────────────
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json.example
+
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+.emacs.desktop
+.emacs.desktop.lock
+
+# ─── OS files ─────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# ─── Logs ─────────────────────────────────────────────────
+*.log
+logs/
+log/
+
+# ─── Misc project artifacts ───────────────────────────────
+.cache/
+tmp/
+temp/
+*.bak
+*.tmp
+*.orig
+.hypothesis/
